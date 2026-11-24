@@ -20,12 +20,16 @@ router.get('/:id', (req,res) => {
 router.post('/add', (req,res) => {
     const newClient = new Client ({
         name:req.body.name,
+        lastname:req.body.lastname,
         phone : req.body.phone,
         address: {
             street : req.body.address.street,
             city : req.body.address.city,
+            postCode : req.body.address.postCode,
         },
         cat:req.body.cat,
+        type : req.body.type,
+        home : req.body.home,
     })
     newClient.save().then(() => {
         res.json({result:true})
