@@ -4,6 +4,7 @@ const clientSchema = mongoose.Schema({
     name : String,
     lastname: String,
     phone : String,
+    email : String,
     address : {
         street : String,
         city : String,

@@ -22,6 +22,7 @@ router.post('/add', (req,res) => {
         name:req.body.name,
         lastname:req.body.lastname,
         phone : req.body.phone,
+        email : req.body.email,
         address: {
             street : req.body.address.street,
             city : req.body.address.city,
