@@ -17,6 +17,17 @@ const clientSchema = mongoose.Schema({
         type:Date,
         default: Date.now,
     },
+
+    photos : [
+        {
+            url : String,
+            publicId : String,
+            date :  {
+                type : Date,
+                default : Date.now
+            }
+        }
+    ]
 });
 
 const Client = mongoose.model('clients', clientSchema);
