@@ -4,10 +4,6 @@ var router = express.Router();
 require ("../models/connection")
 const Client = require("../models/client")
 
-const cloudinary = require("../config/cloudinary");
-const uniqid = require('uniqid');
-const fs = require('fs');
-
 router.get('/', (req, res) => {
     Client.find().then((data) => {
     res.json({result:true, data})
@@ -47,18 +43,6 @@ router.delete('/:id/delete',(req,res) => {
         res.json({result:true})
     })
     })
-
-
-router.post('/upload', async (req, res) => {
- const photoPath = `./tmp/${uniqid()}.jpg`;
- const resultMove = await req.files.photoFromFront.mv(photoPath);
-
- if (!resultMove) {
-   res.json({ result: true });      
- } else {
-   res.json({ result: false, error: resultMove });
- }
-});
 
 
 module.exports = router;
