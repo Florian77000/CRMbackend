@@ -17,7 +17,6 @@ const clientSchema = mongoose.Schema({
         type:Date,
         default: Date.now,
     },
-    photo: [String],
 });
 
 const Client = mongoose.model('clients', clientSchema);
